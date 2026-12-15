@@ -17,3 +17,12 @@ lint: ## Lint the project using cargo
 fmt: ## Format the project using cargo
 	@rustup component add rustfmt 2> /dev/null
 	cargo fmt
+
+test: ## Run test suite (unit + integration + BDD)
+	cargo test
+
+bench: ## Run release benchmark (naive vs hashmap)
+	cargo run --release --example bench
+
+check: fmt lint test ## Format check + clippy + tests
+	@cargo fmt --check

@@ -1,62 +1,52 @@
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?hide_repo_select=true&ref=main&repo=665539593)
+# Rust_practice — text-processing toolkit (std-only Rust lib + CLI)
 
-# Rust template
+A Rust practice repo built into a production-grade, zero-dependency text toolkit: tokenize, word frequencies (deterministic top-k), Flesch readability, line dedupe, and text stats — as a library (`src/lib.rs`) and a CLI (`src/main.rs`). Originally a course template; now this project's own code, tests, CI, and benchmarks.
 
-_This template repository is part of a 4-week Rust course, [start on week 1 here](https://github.com/alfredodeza/rust-setup) if you want to learn more about Rust!_
-
-This Rust template is meant to help you get quickly started with a new project. It is [Codespaces enabled](https://docs.github.com/en/codespaces/overview) and it is pre-configured with useful extensions like the [Rust Analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer&WT.mc_id=academic-0000-alfredodeza) and [GitHub Copilot](https://docs.github.com/en/copilot/quickstart)
-
-This repository is configured as a GitHub Template, so that you can start fresh with a new repository without carrying the history and commits of this repository. To get started you can click on the "Use this template" green button, or follow this [link directly](https://github.com/alfredodeza/rust-template/generate)
-
-This is the Rust template used as part of the [Rust Bootcamp](https://s.deza.pe/zjo). There are 4 weeks in total:
-
-- [week 1](https://github.com/alfredodeza/rust-setup) 
-- [week 2](https://github.com/alfredodeza/rust-fundamentals)
-- [week 3](https://github.com/alfredodeza/rust-structs-types-enums/)
-- [week 4](https://github.com/alfredodeza/applied-rust)
-- [Rust Template](https://github.com/alfredodeza/rust-template) 👈 You are here!
-  
-
-🚀 **Watch the Video course**
-
-[![O'Reilly](https://learning.oreilly.com/covers/urn:orm:video:28080717VIDEOPAIML/400w/)](https://s.deza.pe/zjo "Rust Bootcamp")
-
-## Get started
-
-To get started with this template, once you've [generated the repository](https://github.com/alfredodeza/rust-template/generate), run the following `cargo` command (replace my-project with the name of your project):
-
+## Quick start
 ```bash
-cargo init --name my-project .
+cargo build --release
+echo "the quick brown fox jumps over the lazy dog the fox runs" | ./target/release/rust-practice freq --top-k 3
+# 3	the / 2	fox / 1	brown ...
+./target/release/rust-practice readability README.md
+./target/release/rust-practice dedupe < file.txt
+./target/release/rust-practice stats --json < file.txt
 ```
 
-This will initialize the project with the name you provided. You can now start editing the `src/main.rs` file and start building your project.
+## Tests & benchmarks
+```bash
+cargo fmt --check && cargo clippy --all-targets -- -D warnings
+cargo test                                      # 13 tests: TDD integration + BDD (Gherkin)
+cargo run --release --example bench             # naive vs HashMap counting
+```
 
-## Make changes
+## Benchmark results (measured — full table in [BENCHMARKS.md](BENCHMARKS.md))
+| Corpus | Naive | HashMap (production) | Speedup |
+|---|---|---|---|
+| 10k tokens / 100 vocab | 0.0030 s | 0.0008 s | **3.9×** |
+| 50k tokens / 1k vocab | 0.1074 s | 0.0062 s | **17.4×** |
+| 100k tokens / 5k vocab | 0.7317 s | 0.0155 s | **47.4×** |
 
-Make changes to this repository so that it reflects your own project. Start by updating the license which is currently set to MIT. You can do this by editing the `LICENSE` file. You can also update the `README.md` file to reflect a descriptiton of your own project.
+## What improved — X improved Y by doing Z
+| X (before) | Improved Y (after) | By doing Z |
+|---|---|---|
+| Course-template repo (placeholder tests, build-only CI, MIT/another author) | Own production identity | Wrote real lib+CLI, GPL-3.0-or-later, README/AUDIT/SECURITY/CHANGELOG, full CI (fmt/clippy/test/bench/audit) |
+| Linear-search frequency counting O(tokens×vocab) | **47.4× faster** at 100k tokens | `HashMap` counting O(tokens) in `frequencies`; naive kept only as labelled bench baseline |
+| Bench example that never finishes (50k vocab × 200k tokens × 20 iters of quadratic code) | Repeatable per-size bench | Adaptive corpus/iterations in `examples/bench.rs` |
+| `Box::leak` to fake `&'static str` CLI paths | Owned, clippy-clean arg parsing | `Option<String>` file arg in `src/main.rs` |
+| 0 real tests | **13 tests** (TDD + BDD) | Integration incl. CLI subprocess test; Gherkin scenarios in `tests/features/` mirrored in `tests/bdd.rs`; deterministic tie-breaking (count desc, word asc) makes output testable |
 
-## GitHub Actions
+## Architecture
+Std-only lib + thin CLI; pure functions in `src/lib.rs`, all I/O in `src/main.rs`. Diagram and design notes: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-This template comes with a GitHub Actions workflow that will run on every push to the repository. The workflow will run `cargo build` and `cargo test` to make sure that your project builds and that all tests pass. You can find the workflow file in `.github/workflows/rust.yml`
+```mermaid
+flowchart LR
+  CLI["main.rs<br/>args · stdin/file · exit codes"] --> LIB["lib.rs<br/>tokenize · frequencies · readability · dedupe · stats"]
+  LIB --> STD["std HashMap/HashSet"]
+```
 
-## GitHub Codespaces
+## Deployment
+A CLI/library needs no server deployment: build with `cargo build --release` (lockfile committed, reproducible) or `cargo install --path .`. CI builds the release binary on every push/PR. Publishing to crates.io is one `cargo publish` away (needs a maintainer token — see AUDIT.md).
 
-This template is [Codespaces enabled](https://docs.github.com/en/codespaces/overview). This means that you can start a new Codespace from this repository and start working on your project right away. To do this, click on the green "Code" button and select "Open with Codespaces". This will start a new Codespace for you and you can start editing the `src/main.rs` file right away.
-
-## Resources
-
-This template repository is part of a 4-week Rust course, [start on week 1 here](https://github.com/alfredodeza/rust-setup) if you want to learn more about Rust!
-
-**O'Reilly Courses**
-
-- [DevOps command-line tools in Python and Rust](https://learning.oreilly.com/videos/devops-command-line-tools/28037639VIDEOPAIML/)
-
-**Coursera Courses**
-
-- [MLOps Machine Learning Operations Specialization](https://www.coursera.org/specializations/mlops-machine-learning-duke)
-- [Linux and Bash for Data Engineering](https://www.coursera.org/learn/linux-and-bash-for-data-engineering-duke)
-- [Open Source Platforms for MLOps](https://www.coursera.org/learn/open-source-platforms-duke)
-- [Python Essentials for MLOps](https://www.coursera.org/learn/python-essentials-mlops-duke)
-- [Web Applications and Command-Line tools for Data Engineering](https://www.coursera.org/learn/web-app-command-line-tools-for-data-engineering-duke)
-- [Python and Pandas for Data Engineering](https://www.coursera.org/learn/python-and-pandas-for-data-engineering-duke)
-- [Scripting with Python and SQL for Data Engineering](https://www.coursera.org/learn/scripting-with-python-sql-for-data-engineering-duke)
+## Docs & license
+[AUDIT.md](AUDIT.md) · [BENCHMARKS.md](BENCHMARKS.md) · [SECURITY.md](SECURITY.md) (OWASP) · [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [CHANGELOG.md](CHANGELOG.md)
+License: **GPL-3.0-or-later** (see [LICENSE](LICENSE)).

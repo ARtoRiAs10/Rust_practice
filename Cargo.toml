@@ -1,0 +1,14 @@
+[package]
+name = "rust-practice"
+version = "1.1.0"
+edition = "2021"
+description = "Text processing toolkit: tokenize, word frequency, readability, dedupe — std-only Rust lib + CLI"
+license = "GPL-3.0-or-later"
+rust-version = "1.70"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
