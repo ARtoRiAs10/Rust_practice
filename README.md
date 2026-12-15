@@ -33,7 +33,11 @@ cargo run --release --example bench             # naive vs HashMap counting
 | Linear-search frequency counting O(tokens×vocab) | **47.4× faster** at 100k tokens | `HashMap` counting O(tokens) in `frequencies`; naive kept only as labelled bench baseline |
 | Bench example that never finishes (50k vocab × 200k tokens × 20 iters of quadratic code) | Repeatable per-size bench | Adaptive corpus/iterations in `examples/bench.rs` |
 | `Box::leak` to fake `&'static str` CLI paths | Owned, clippy-clean arg parsing | `Option<String>` file arg in `src/main.rs` |
-| 0 real tests | **13 tests** (TDD + BDD) | Integration incl. CLI subprocess test; Gherkin scenarios in `tests/features/` mirrored in `tests/bdd.rs`; deterministic tie-breaking (count desc, word asc) makes output testable |
+| No Book-topic practice material (template only) | **20 chapters × (notes + code), all verified** | `practice/ch01…ch20/` from the public Rust Book: per-topic README + std-only exercises, `./scripts/check_practice.sh` green (25 run/test + ch.20 server curl-verified) |
+| 0 real tests | **13 tests** (TDD + BDD) + 26 practice files | Integration incl. CLI subprocess test; Gherkin scenarios in `tests/features/` mirrored in `tests/bdd.rs`; deterministic tie-breaking (count desc, word asc) makes output testable |
+
+## Rust Book practice — topic by topic (the name, justified)
+`practice/` mirrors [The Rust Book](https://doc.rust-lang.org/book/) chapter by chapter: `practice/ch01-getting-started/` … `practice/ch20-web-server/`, each with a learning-material README (book links, key concepts, pitfalls) and that topic's runnable code. That topic-by-topic practice structure is exactly what the repo name `Rust_practice` claims — see [practice/README.md](practice/README.md) for the full chapter→code index. Verify all of it with `./scripts/check_practice.sh` (compiles+runs every file; CI runs it too).
 
 ## Architecture
 Std-only lib + thin CLI; pure functions in `src/lib.rs`, all I/O in `src/main.rs`. Diagram and design notes: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).

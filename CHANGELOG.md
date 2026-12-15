@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.0
+- Added `practice/`: Rust Book topic-by-topic learning material + code — `ch01-getting-started` … `ch20-web-server`, each folder = README (book links, concepts, pitfalls) + runnable std-only exercise files (26 files). Index in `practice/README.md`; `./scripts/check_practice.sh` compiles/runs/tests all of them and runs in CI. This justifies the repo name: practice organised by topic, exactly as the Book orders them.
+
 ## 1.1.0
 - Shipped the text-processing toolkit as lib + CLI: `freq` (deterministic top-k), `readability` (Flesch ease), `dedupe`, `stats`; `--json` output; stdin or file input.
 - Replaced course-template identity (README/LICENSE/CI) with this project's own; license GPL-3.0-or-later.
