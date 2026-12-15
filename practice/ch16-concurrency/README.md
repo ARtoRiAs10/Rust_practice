@@ -16,6 +16,10 @@ Learning material first, then code: read the book sections, note the concepts, r
 ## Exercises (this topic's code)
 - `concurrency.rs` — run: `rustc --edition 2021 practice/ch16-concurrency/concurrency.rs -o /tmp/p && /tmp/p`
 
+- `scoped_threads.rs` — run: `rustc --edition 2021 practice/ch16-concurrency/scoped_threads.rs -o /tmp/p && /tmp/p`
+
+- `multi_producer.rs` — run: `rustc --edition 2021 practice/ch16-concurrency/multi_producer.rs -o /tmp/p && /tmp/p`
+
 ## Pitfalls to notice while running
 - `move` closures into threads transfer ownership — the checker verifies thread-safety.
 - Deadlock is still possible with Mutex (lock ordering) — fearless != magic.

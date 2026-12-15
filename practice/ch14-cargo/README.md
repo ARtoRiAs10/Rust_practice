@@ -17,6 +17,8 @@ Learning material first, then code: read the book sections, note the concepts, r
 ## Exercises (this topic's code)
 - `profiles.rs` — run: `rustc --edition 2021 practice/ch14-cargo/profiles.rs -o /tmp/p && /tmp/p`
 
+- `release_profiles.rs` — run: `rustc --edition 2021 practice/ch14-cargo/release_profiles.rs -o /tmp/p && /tmp/p`
+
 ## Pitfalls to notice while running
 - `debug = true` in release bloats binaries but keeps symbols — a size/debuggability trade.
 - Workspace members share one `Cargo.lock`; changes bump together in lockfile terms.

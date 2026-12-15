@@ -16,6 +16,10 @@ Learning material first, then code: read the book sections, note the concepts, r
 ## Exercises (this topic's code)
 - `advanced.rs` — run: `rustc --edition 2021 practice/ch19-advanced/advanced.rs -o /tmp/p && /tmp/p`
 
+- `macros.rs` — run: `rustc --edition 2021 practice/ch19-advanced/macros.rs -o /tmp/p && /tmp/p`
+
+- `type_alias.rs` — run: `rustc --edition 2021 practice/ch19-advanced/type_alias.rs -o /tmp/p && /tmp/p`
+
 ## Pitfalls to notice while running
 - Prefer safe abstraction; reach for `unsafe` only at the boundary (FFI/raw perf) and document invariants.
 - Raw pointers can be created safely; dereferencing them is the unsafe part.

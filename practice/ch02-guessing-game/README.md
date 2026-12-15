@@ -13,6 +13,8 @@ Learning material first, then code: read the book sections, note the concepts, r
 ## Exercises (this topic's code)
 - `guessing_game.rs` — run: `rustc --edition 2021 practice/ch02-guessing-game/guessing_game.rs -o /tmp/p && /tmp/p`
 
+- `parse_input.rs` — run: `rustc --edition 2021 practice/ch02-guessing-game/parse_input.rs -o /tmp/p && /tmp/p`
+
 ## Pitfalls to notice while running
 - `read_line` returns `Ok(0)` on EOF — handle it instead of looping forever.
 - `expect()` is fine in a toy; production code propagates errors (see ch09 in this repo's toolkit CLI).

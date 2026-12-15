@@ -17,6 +17,8 @@ Learning material first, then code: read the book sections, note the concepts, r
 - `closures.rs` — run: `rustc --edition 2021 practice/ch13-functional/closures.rs -o /tmp/p && /tmp/p`
 - `iterators.rs` — run: `rustc --edition 2021 practice/ch13-functional/iterators.rs -o /tmp/p && /tmp/p`
 
+- `iterator_adapters.rs` — run: `rustc --edition 2021 practice/ch13-functional/iterator_adapters.rs -o /tmp/p && /tmp/p`
+
 ## Pitfalls to notice while running
 - A closure that mutates captured state is `FnMut` — the compiler infers it.
 - Laziness surprise: nothing runs until consumed (`sum`, `collect`, `for`).

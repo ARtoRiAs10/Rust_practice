@@ -15,6 +15,8 @@ Learning material first, then code: read the book sections, note the concepts, r
 ## Exercises (this topic's code)
 - `web_server.rs` — run: `rustc --edition 2021 practice/ch20-web-server/web_server.rs -o /tmp/p && /tmp/p`
 
+- `http_parsing.rs` — run: `rustc --edition 2021 practice/ch20-web-server/http_parsing.rs -o /tmp/p && /tmp/p`
+
 ## Pitfalls to notice while running
 - HTTP is text: you are writing bytes on a socket — no framework magic.
 - A blocking single-threaded server stalls on `/sleep` (book's lesson) — thread pools fix it; don't ship this toy unchanged.

@@ -16,6 +16,8 @@ Learning material first, then code: read the book sections, note the concepts, r
 - `ownership.rs` — run: `rustc --edition 2021 practice/ch04-ownership/ownership.rs -o /tmp/p && /tmp/p`
 - `slice.rs` — run: `rustc --edition 2021 practice/ch04-ownership/slice.rs -o /tmp/p && /tmp/p`
 
+- `references.rs` — run: `rustc --edition 2021 practice/ch04-ownership/references.rs -o /tmp/p && /tmp/p`
+
 ## Pitfalls to notice while running
 - `String` moves on assignment; use `.clone()` deliberately, not by reflex.
 - The borrow checker fights at compile time so runtime stays GC-free.

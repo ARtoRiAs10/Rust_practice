@@ -15,6 +15,8 @@ Learning material first, then code: read the book sections, note the concepts, r
 ## Exercises (this topic's code)
 - `collections.rs` — run: `rustc --edition 2021 practice/ch08-collections/collections.rs -o /tmp/p && /tmp/p`
 
+- `strings_and_indexing.rs` — run: `rustc --edition 2021 practice/ch08-collections/strings_and_indexing.rs -o /tmp/p && /tmp/p`
+
 ## Pitfalls to notice while running
 - This repo's toolkit `frequencies` is exactly this chapter's HashMap exercise, plus deterministic tie-breaking the book leaves open.
 - `entry().or_insert(0)` is the idiomatic counting pattern (used in src/lib.rs).

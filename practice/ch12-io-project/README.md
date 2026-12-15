@@ -18,6 +18,8 @@ Learning material first, then code: read the book sections, note the concepts, r
 ## Exercises (this topic's code)
 - `minigrep.rs` — run: `rustc --edition 2021 practice/ch12-io-project/minigrep.rs -o /tmp/p && /tmp/p`
 
+- `config_from_args.rs` — run: `rustc --edition 2021 practice/ch12-io-project/config_from_args.rs -o /tmp/p && /tmp/p`
+
 ## Pitfalls to notice while running
 - The book's final minigrep reads a real file; this single-file version falls back to a built-in corpus so `rustc ... && ./minigrep` works anywhere.
 - Pure `search` + thin `main` is the same layering as this repo's lib/CLI split.

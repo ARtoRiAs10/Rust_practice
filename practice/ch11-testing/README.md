@@ -15,6 +15,8 @@ Learning material first, then code: read the book sections, note the concepts, r
 ## Exercises (this topic's code)
 - `testing.rs` — run: `rustc --edition 2021 practice/ch11-testing/testing.rs -o /tmp/p && /tmp/p`
 
+- `assert_macros.rs` — run: `rustc --edition 2021 practice/ch11-testing/assert_macros.rs -o /tmp/p && /tmp/p`
+
 ## Pitfalls to notice while running
 - Tests that need files/network must be hermetic — seed/freeze, inject (see tests/bdd.rs).
 - Doc-tests (`///` examples) double as documentation; broken examples fail CI.

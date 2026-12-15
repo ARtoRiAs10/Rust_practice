@@ -15,6 +15,8 @@ Learning material first, then code: read the book sections, note the concepts, r
 ## Exercises (this topic's code)
 - `patterns.rs` — run: `rustc --edition 2021 practice/ch18-patterns/patterns.rs -o /tmp/p && /tmp/p`
 
+- `match_guards.rs` — run: `rustc --edition 2021 practice/ch18-patterns/match_guards.rs -o /tmp/p && /tmp/p`
+
 ## Pitfalls to notice while running
 - `if let` silently ignores non-matches — great for one case, dangerous for many.
 - Guards can make arms non-exhaustive-looking to the checker; keep them simple.

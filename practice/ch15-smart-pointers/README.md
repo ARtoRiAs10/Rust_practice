@@ -20,6 +20,10 @@ Learning material first, then code: read the book sections, note the concepts, r
 ## Exercises (this topic's code)
 - `smart_pointers.rs` — run: `rustc --edition 2021 practice/ch15-smart-pointers/smart_pointers.rs -o /tmp/p && /tmp/p`
 
+- `refcell_messenger.rs` — run: `rustc --edition 2021 practice/ch15-smart-pointers/refcell_messenger.rs -o /tmp/p && /tmp/p`
+
+- `deref_coercion.rs` — run: `rustc --edition 2021 practice/ch15-smart-pointers/deref_coercion.rs -o /tmp/p && /tmp/p`
+
 ## Pitfalls to notice while running
 - Deref coercion: `&Box<String>` works where `&str` expected.
 - Interior mutability trades compile-time checks for runtime `BorrowMutError` panics — use deliberately.

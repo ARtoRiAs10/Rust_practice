@@ -17,6 +17,8 @@ Learning material first, then code: read the book sections, note the concepts, r
 - `traits.rs` — run: `rustc --edition 2021 practice/ch10-generics/traits.rs -o /tmp/p && /tmp/p`
 - `lifetimes.rs` — run: `rustc --edition 2021 practice/ch10-generics/lifetimes.rs -o /tmp/p && /tmp/p`
 
+- `trait_bounds.rs` — run: `rustc --edition 2021 practice/ch10-generics/trait_bounds.rs -o /tmp/p && /tmp/p`
+
 ## Pitfalls to notice while running
 - Generics in signatures != runtime polymorphism: `dyn Trait` is the dynamic (vtable) choice.
 - Lifetime annotations describe relationships for the checker; they don't extend any actual lifetime.

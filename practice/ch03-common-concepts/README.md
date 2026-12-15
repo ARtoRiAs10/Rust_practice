@@ -20,6 +20,10 @@ Learning material first, then code: read the book sections, note the concepts, r
 - `data_types.rs` — run: `rustc --edition 2021 practice/ch03-common-concepts/data_types.rs -o /tmp/p && /tmp/p`
 - `control_flow.rs` — run: `rustc --edition 2021 practice/ch03-common-concepts/control_flow.rs -o /tmp/p && /tmp/p`
 
+- `functions.rs` — run: `rustc --edition 2021 practice/ch03-common-concepts/functions.rs -o /tmp/p && /tmp/p`
+
+- `comments.rs` — run: `rustc --edition 2021 practice/ch03-common-concepts/comments.rs -o /tmp/p && /tmp/p`
+
 ## Pitfalls to notice while running
 - Shadowing can change type; `mut` cannot.
 - Integer overflow panics in debug, wraps in release — it is not defined behaviour to rely on.

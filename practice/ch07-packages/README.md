@@ -16,6 +16,8 @@ Learning material first, then code: read the book sections, note the concepts, r
 ## Exercises (this topic's code)
 - `modules.rs` — run: `rustc --edition 2021 practice/ch07-packages/modules.rs -o /tmp/p && /tmp/p`
 
+- `restaurant.rs` — run: `rustc --edition 2021 practice/ch07-packages/restaurant.rs -o /tmp/p && /tmp/p`
+
 ## Pitfalls to notice while running
 - Private by default: a module's items are invisible outside unless `pub`.
 - `use` brings a name into scope for this file only — it never changes actual visibility.

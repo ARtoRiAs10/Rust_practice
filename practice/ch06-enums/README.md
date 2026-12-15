@@ -15,6 +15,8 @@ Learning material first, then code: read the book sections, note the concepts, r
 ## Exercises (this topic's code)
 - `enums.rs` — run: `rustc --edition 2021 practice/ch06-enums/enums.rs -o /tmp/p && /tmp/p`
 
+- `if_let.rs` — run: `rustc --edition 2021 practice/ch06-enums/if_let.rs -o /tmp/p && /tmp/p`
+
 ## Pitfalls to notice while running
 - Exhaustiveness: `match` on enums must cover every variant — the compiler enforces it.
 - Prefer `Option` over sentinel values like `-1`/`""`.

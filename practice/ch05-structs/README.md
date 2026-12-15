@@ -15,6 +15,8 @@ Learning material first, then code: read the book sections, note the concepts, r
 ## Exercises (this topic's code)
 - `structs.rs` — run: `rustc --edition 2021 practice/ch05-structs/structs.rs -o /tmp/p && /tmp/p`
 
+- `struct_update_intro.rs` — run: `rustc --edition 2021 practice/ch05-structs/struct_update_intro.rs -o /tmp/p && /tmp/p`
+
 ## Pitfalls to notice while running
 - Methods take `self`/`&self`/`&mut self` — receiver choice is an ownership decision.
 - Ownership again: moving a field out of a borrowed struct is rejected.
